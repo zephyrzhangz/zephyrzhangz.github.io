@@ -15,14 +15,9 @@ const formatPoems = (poems: string[]) =>
     ? poems[0]
     : `${COUNT_WORDS[poems.length] ?? poems.length} Poems (${poems.join("; ")})`;
 
-export const JournalLink = ({ poems, name, url, date }: JournalLinkProps) => {
-  const hasPoems = poems.length > 0;
-
-  return (
-    <EntryLink
-      url={url}
-      title={hasPoems ? formatPoems(poems) : name}
-      meta={`${hasPoems ? `${name} ` : ""}(${formatMonthYear(date)})`}
-    />
-  );
-};
+export const JournalLink = ({ poems, name, url, date }: JournalLinkProps) => (
+  <EntryLink url={url} date={formatMonthYear(date)}>
+    {poems.length > 0 && `${formatPoems(poems)}, `}
+    <i>{name}</i>
+  </EntryLink>
+);

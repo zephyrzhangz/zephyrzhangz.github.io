@@ -7,7 +7,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 
-import { EntryLink } from "./EntryLink";
+import { EntryGrid, EntryLink } from "./EntryLink";
 import { formatDayMonth } from "./formatDate";
 
 const events = [
@@ -64,14 +64,13 @@ export const Events = () => {
         <Text fontWeight="bold" mb={1}>
           2026
         </Text>
-        {events.map((event, i) => (
-          <EntryLink
-            key={i}
-            url={event.url}
-            title={event.label}
-            meta={formatDayMonth(event.date)}
-          />
-        ))}
+        <EntryGrid>
+          {events.map((event, i) => (
+            <EntryLink key={i} url={event.url} date={formatDayMonth(event.date)}>
+              {event.label}
+            </EntryLink>
+          ))}
+        </EntryGrid>
       </AccordionPanel>
     </AccordionItem>
   );

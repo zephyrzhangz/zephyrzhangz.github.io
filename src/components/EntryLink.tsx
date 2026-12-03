@@ -1,27 +1,28 @@
-import { Box, Text, useColorModeValue } from "@chakra-ui/react";
+import { Grid, Text } from "@chakra-ui/react";
+import { ReactNode } from "react";
 import { ExternalLink } from "./ExternalLink";
 
+export const EntryGrid = ({ children }: { children: ReactNode }) => (
+  <Grid templateColumns="auto 1fr" columnGap={6} rowGap={2.5} lineHeight="short">
+    {children}
+  </Grid>
+);
+
 interface EntryLinkProps {
-  title: string;
-  meta: string;
+  date: string;
   url: string;
+  children: ReactNode;
 }
 
-export const EntryLink = ({ title, meta, url }: EntryLinkProps) => {
-  const mutedColor = useColorModeValue("gray.600", "gray.400");
-
-  return (
-    <Box mb={2.5} pl={4} textIndent="-1rem" lineHeight="short">
-      <ExternalLink
-        href={url}
-        color="inherit"
-        _hover={{ color: "var(--accent)", textDecoration: "none" }}
-      >
-        {title}
-      </ExternalLink>
-      <Text as="span" display="block" fontSize="xs" color={mutedColor}>
-        {meta}
-      </Text>
-    </Box>
-  );
-};
+export const EntryLink = ({ date, url, children }: EntryLinkProps) => (
+  <>
+    <Text whiteSpace="nowrap">{date}</Text>
+    <ExternalLink
+      href={url}
+      color="inherit"
+      _hover={{ color: "var(--accent)", textDecoration: "none" }}
+    >
+      {children}
+    </ExternalLink>
+  </>
+);

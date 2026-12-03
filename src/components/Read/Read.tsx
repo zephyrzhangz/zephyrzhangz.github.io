@@ -7,6 +7,7 @@ import {
   Text,
 } from "@chakra-ui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { EntryGrid } from "../EntryLink";
 import { JournalLink } from "./JournalLink";
 
 export const Read = () => {
@@ -226,15 +227,17 @@ export const Read = () => {
                 <Text fontWeight="bold" mb={1}>
                   {label}
                 </Text>
-                {entriesForSection(type).map((journal, index) => (
-                  <JournalLink
-                    key={index}
-                    poems={journal.poems}
-                    name={journal.name}
-                    url={journal.url}
-                    date={journal.date}
-                  />
-                ))}
+                <EntryGrid>
+                  {entriesForSection(type).map((journal, index) => (
+                    <JournalLink
+                      key={index}
+                      poems={journal.poems}
+                      name={journal.name}
+                      url={journal.url}
+                      date={journal.date}
+                    />
+                  ))}
+                </EntryGrid>
               </Box>
             ))}
           </Box>

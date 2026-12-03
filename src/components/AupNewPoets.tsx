@@ -25,7 +25,6 @@ const Endorsement = ({
     borderColor={accentColor}
     pl={3}
     my={5}
-    fontSize="sm"
   >
     <Text lineHeight="tall">{children}</Text>
     <Text mt={2} fontWeight="medium">
