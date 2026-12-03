@@ -8,6 +8,16 @@ export const EntryGrid = ({ children }: { children: ReactNode }) => (
   </Grid>
 );
 
+export const EntryTitleLink = ({ url, children }: { url: string; children: ReactNode }) => (
+  <ExternalLink
+    href={url}
+    color="inherit"
+    _hover={{ color: "var(--accent)", textDecoration: "none" }}
+  >
+    {children}
+  </ExternalLink>
+);
+
 interface EntryLinkProps {
   date: string;
   url: string;
@@ -17,12 +27,6 @@ interface EntryLinkProps {
 export const EntryLink = ({ date, url, children }: EntryLinkProps) => (
   <>
     <Text whiteSpace="nowrap">{date}</Text>
-    <ExternalLink
-      href={url}
-      color="inherit"
-      _hover={{ color: "var(--accent)", textDecoration: "none" }}
-    >
-      {children}
-    </ExternalLink>
+    <EntryTitleLink url={url}>{children}</EntryTitleLink>
   </>
 );
