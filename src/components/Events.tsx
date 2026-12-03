@@ -36,6 +36,16 @@ const events = [
     label: "songs about food - dān dān's EP Release Party",
     url: "https://www.eventfinda.co.nz/2026/songs-about-food-the-ep-release-party/auckland/glen-innes",
   },
+  {
+    date: "2026-10-03",
+    label: "Elsewhere Book Fair at Te Tuhi",
+    url: "https://www.satellites.co.nz/events/elsewhere-book-fair",
+  },
+  {
+    date: "2026-10-16",
+    label: "A Love Letter to Going West",
+    url: "https://events.humanitix.com/love-letter-to-going-west",
+  },
 ];
 
 export const Events = () => {
